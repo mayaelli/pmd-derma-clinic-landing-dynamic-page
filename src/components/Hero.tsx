@@ -62,18 +62,18 @@ export function Hero({ onBookClick }: HeroProps) {
                   transition: { staggerChildren: 0.12, delayChildren: 0.1 },
                 },
               }}
-              className="space-y-4 sm:space-y-5 md:space-y-6 max-w-lg"
+              className="space-y-4 sm:space-y-5 md:space-y-6 max-w-lg lg:max-w-xl lg:-translate-y-6"
             >
               {/* Eyebrow — location + credential */}
               <motion.div
                 variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
                 className="flex items-center gap-2.5"
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 md:px-3.5 bg-white border border-[#E8E2D9] rounded-full shadow-xs">
-                  <svg className="w-3.5 h-3.5 text-[#C87D87] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 md:px-4 bg-white border border-[#E8E2D9] rounded-full shadow-xs">
+                  <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C87D87] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
-                  <span className="text-[11px] font-semibold text-[#665E58] tracking-wide">
+                  <span className="text-[11px] sm:text-xs font-semibold text-[#665E58] tracking-wide">
                     PDS Board-Certified · Iligan City
                   </span>
                 </div>
@@ -85,14 +85,13 @@ export function Hero({ onBookClick }: HeroProps) {
                   hidden: { opacity: 0, y: 20 },
                   visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.215, 0.61, 0.355, 1] } },
                 }}
-                className="font-serif font-bold text-[#2B2625] leading-[1.1] tracking-tight"
+                className="font-serif font-bold text-[#2B2625] text-4xl sm:text-5xl lg:text-6xl leading-[1.05] sm:leading-[1.08] lg:leading-[1.1] tracking-tight"
                 style={{
-                  fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)",
                   WebkitFontSmoothing: "antialiased",
                 }}
               >
-                <span className="block text-[#665E58] font-light text-lg sm:text-xl mb-1" style={{ fontFamily: "inherit" }}>
-                  Iligan&apos;s Dermatologist
+                <span className="block text-[#665E58] font-light text-lg sm:text-xl lg:text-2xl mb-1.5" style={{ fontFamily: "inherit" }}>
+                  Iligan's Dermatologist
                 </span>
                 Your Skin,{" "}
                 <span className="text-[#C87D87] relative inline-block">
@@ -106,7 +105,7 @@ export function Hero({ onBookClick }: HeroProps) {
               {/* One-line description */}
               <motion.p
                 variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
-                className="text-sm sm:text-base font-light text-[#706A63] leading-relaxed"
+                className="text-sm sm:text-base lg:text-lg font-light text-[#706A63] leading-relaxed"
               >
                 Expert clinical dermatology and aesthetic care — from acne protocols
                 to skin rejuvenation — tailored for every patient.
@@ -115,44 +114,23 @@ export function Hero({ onBookClick }: HeroProps) {
               {/* CTAs */}
               <motion.div
                 variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
-                className="flex flex-wrap items-center gap-3 pt-1"
+                className="flex flex-wrap items-center gap-3 sm:gap-4 pt-3"
               >
                 <button
                   onClick={onBookClick}
-                  className="inline-flex items-center gap-2 bg-[#C88F9A] hover:bg-[#b67d8c] text-white text-sm font-semibold px-5 sm:px-6 py-3 sm:py-3.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#C88F9A] hover:bg-[#b67d8c] text-white text-sm sm:text-base font-semibold px-6 py-3.5 sm:px-7 sm:py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
                 >
-                  <Calendar className="w-4 h-4" />
+                  <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
                   Book a Consultation
                 </button>
 
                 <a
                   href={`tel:${clinicConfig.phone}`}
-                  className="inline-flex items-center gap-2 bg-white hover:bg-[#F7F4EF] text-[#2B2625] border border-[#E8E2D9] text-sm font-medium px-5 sm:px-6 py-3 sm:py-3.5 rounded-full transition-all duration-300 shadow-xs hover:shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-white hover:bg-[#F7F4EF] text-[#2B2625] border border-[#E8E2D9] text-sm sm:text-base font-medium px-6 py-3.5 sm:px-7 sm:py-4 rounded-full transition-all duration-300 shadow-xs hover:shadow-sm cursor-pointer"
                 >
-                  <Phone className="w-4 h-4 text-[#C87D87]" />
+                  <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#C87D87]" />
                   {clinicConfig.phone}
                 </a>
-              </motion.div>
-
-              {/* Stats */}
-              <motion.div
-                variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.15 } } }}
-                className="grid grid-cols-3 gap-4 pt-5 border-t border-[#E8E2D9]"
-              >
-                {[
-                  { value: "18K+", label: "Followers" },
-                  { value: "10+", label: "Years of Practice" },
-                  { value: "20+", label: "Procedures" },
-                ].map((stat) => (
-                  <div key={stat.label} className="min-w-0">
-                    <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#2B2625]">
-                      {stat.value}
-                    </div>
-                    <div className="text-[10px] text-[#8C857B] uppercase tracking-wider mt-0.5 font-medium truncate">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
               </motion.div>
             </motion.div>
           </div>

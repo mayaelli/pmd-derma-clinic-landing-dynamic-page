@@ -85,9 +85,9 @@ const TIERS = [
       check: "text-[#6E7074]",
       cta: "bg-[#6E7074] hover:bg-[#4A4D50]",
     },
-    price: "Most Popular",
+    price: "Core Level",
     priceNote: "Ask about enrollment fee at the clinic",
-    recommended: true,
+    recommended: false,
     benefits: [
       "Everything in Bronze",
       "15% discount on all treatments",
@@ -178,7 +178,7 @@ export function MembershipPage() {
       <Header />
 
       {/* ── HERO ────────────────────────────────────────────────────────────── */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden border-b border-[#E8E2D9]">
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-[#FAF8F5] border-b border-[#E8E2D9]">
         {/* Decorative blobs */}
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#FCE8E6]/50 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-12 -left-12 w-64 h-64 rounded-full bg-[#F7F4EF]/80 blur-2xl pointer-events-none" />
@@ -231,7 +231,7 @@ export function MembershipPage() {
       </section>
 
       {/* ── TIER CARDS ──────────────────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 border-b border-[#E8E2D9]">
+      <section className="py-16 md:py-24 bg-white border-b border-[#E8E2D9]">
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
 
           <FadeUp className="text-center mb-12 space-y-2">
@@ -243,22 +243,12 @@ export function MembershipPage() {
             </h2>
           </FadeUp>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {TIERS.map((tier, i) => (
-              <FadeUp key={tier.id} delay={i * 0.1}>
+              <FadeUp key={tier.id} delay={i * 0.1} className="h-full">
                 <div
-                  className={`relative rounded-3xl border-2 ${tier.color.border} ${tier.color.bg} ${tier.recommended
-                    ? `ring-2 ${tier.color.ring} shadow-xl ${tier.color.glow} md:-translate-y-4`
-                    : "shadow-sm"
-                    } p-7 flex flex-col gap-6 transition-all duration-300 hover:shadow-lg`}
+                  className={`relative rounded-3xl border-2 ${tier.color.border} ${tier.color.bg} shadow-sm p-7 flex flex-col h-full transition-all duration-300 hover:shadow-lg`}
                 >
-                  {/* Recommended badge */}
-                  {tier.recommended && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-gradient-to-r from-[#A8A9AD] to-[#6E7074] text-white text-[10px] font-bold tracking-widest uppercase rounded-full shadow-md whitespace-nowrap">
-                      Most Popular
-                    </div>
-                  )}
-
                   {/* Tier header */}
                   <div className="flex items-center gap-4">
                     <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${tier.color.badge} flex items-center justify-center shadow-md`}>
@@ -275,7 +265,7 @@ export function MembershipPage() {
                   </div>
 
                   {/* Price note */}
-                  <div className="space-y-0.5">
+                  <div className="space-y-0.5 mt-6">
                     <p className={`font-serif text-lg font-semibold ${tier.color.text}`}>
                       {tier.price}
                     </p>
@@ -283,10 +273,10 @@ export function MembershipPage() {
                   </div>
 
                   {/* Divider */}
-                  <div className={`h-px bg-gradient-to-r from-transparent via-current to-transparent opacity-20 ${tier.color.text}`} />
+                  <div className={`mt-6 h-px bg-gradient-to-r from-transparent via-current to-transparent opacity-20 ${tier.color.text}`} />
 
                   {/* Benefits */}
-                  <ul className="space-y-2.5 flex-1">
+                  <ul className="space-y-2.5 flex-1 mt-6">
                     {tier.benefits.map((benefit, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
                         <Check className={`w-4 h-4 ${tier.color.check} shrink-0 mt-0.5`} />
@@ -298,7 +288,7 @@ export function MembershipPage() {
                   {/* CTA */}
                   <button
                     onClick={() => setBookingOpen(true)}
-                    className={`w-full py-3 rounded-2xl ${tier.color.cta} text-white text-xs font-semibold transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2`}
+                    className={`mt-6 w-full py-3 rounded-2xl ${tier.color.cta} text-white text-xs font-semibold transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2`}
                   >
                     <HeartPulse className="w-3.5 h-3.5" />
                     Claim {tier.name} Membership
@@ -319,7 +309,7 @@ export function MembershipPage() {
       </section>
 
       {/* ── HOW IT WORKS ────────────────────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-white border-b border-[#E8E2D9]">
+      <section className="py-16 md:py-20 bg-[#FAF8F5] border-b border-[#E8E2D9]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
 
           <FadeUp className="text-center mb-12 space-y-2">
@@ -363,7 +353,7 @@ export function MembershipPage() {
       </section>
 
       {/* ── TIER COMPARISON TABLE ────────────────────────────────────────────── */}
-      <section className="py-16 md:py-20 border-b border-[#E8E2D9]">
+      <section className="py-16 md:py-20 bg-white border-b border-[#E8E2D9]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
 
           <FadeUp className="text-center mb-10 space-y-2">
@@ -426,7 +416,7 @@ export function MembershipPage() {
       </section>
 
       {/* ── FAQ ─────────────────────────────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-[#F7F4EF] border-b border-[#E8E2D9]">
+      <section className="py-16 md:py-20 bg-[#F0EBE5] border-b border-[#E8E2D9]">
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
 
           <FadeUp className="text-center mb-10 space-y-2">
@@ -481,12 +471,12 @@ export function MembershipPage() {
       </section>
 
       {/* ── BOTTOM CTA ──────────────────────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-[#1A1817]">
+      <section className="py-16 md:py-20 bg-[#C88F9A]">
         <div className="max-w-3xl mx-auto px-6 lg:px-12 text-center space-y-6">
           <FadeUp>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 border border-white/10 rounded-full">
-              <Sparkles className="w-3.5 h-3.5 text-[#C87D87]" />
-              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-white/60">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/20 border border-white/20 rounded-full">
+              <Sparkles className="w-3.5 h-3.5 text-white/70" />
+              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-white/80">
                 Ready to Join?
               </span>
             </div>
@@ -495,11 +485,11 @@ export function MembershipPage() {
             <h2 className="font-serif text-3xl sm:text-4xl font-light text-white leading-snug">
               Your skin deserves
               <br />
-              <em className="not-italic text-[#C87D87]">consistent care.</em>
+              <em className="not-italic text-[#FAF8F5]">consistent care.</em>
             </h2>
           </FadeUp>
           <FadeUp delay={0.2}>
-            <p className="text-sm text-white/50 leading-relaxed max-w-md mx-auto">
+            <p className="text-sm text-white/80 leading-relaxed max-w-md mx-auto">
               Visit us at the clinic to enroll in a membership tier that fits your
               skin goals and budget. Our staff will walk you through everything.
             </p>
@@ -507,14 +497,14 @@ export function MembershipPage() {
           <FadeUp delay={0.3} className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={() => setBookingOpen(true)}
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#C87D87] hover:bg-[#b8707a] text-white text-xs font-semibold rounded-full transition-all duration-300 shadow-md shadow-[#C87D87]/25 hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#C88F9A] hover:bg-[#FAF8F5] text-xs font-semibold rounded-full transition-all duration-300 shadow-md hover:-translate-y-0.5 cursor-pointer"
             >
               <HeartPulse className="w-4 h-4" />
               Book a Visit
             </button>
             <a
               href="/about"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/50 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/80 hover:text-white transition-colors"
             >
               Learn about the clinic
               <ChevronRight className="w-3.5 h-3.5" />

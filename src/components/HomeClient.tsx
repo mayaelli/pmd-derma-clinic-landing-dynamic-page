@@ -31,7 +31,7 @@ export default function HomeClient({ bentoCards, promosData, reelsData }: HomeCl
       {/* 6-Card Bento Showcase */}
       <HomeBento bentoCards={bentoCards} />
 
-      <Promos promos={promosData} />
+      <Promos promos={promosData} onBookClick={() => setIsBookingOpen(true)} />
 
       <Reels reels={reelsData} />
 

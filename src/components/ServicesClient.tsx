@@ -8,10 +8,10 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import BookingModal from "@/components/BookingModal";
 import { CategoryData, ExtendedServiceItem, SubcategoryData } from "@/lib/getServicesServer";
+import { filterCategories } from "@/lib/serviceSearch";
 import {
   Search,
   X,
-  Sparkles,
   ArrowUpRight,
   Calendar,
   ChevronRight,
@@ -19,6 +19,7 @@ import {
   ChevronDown,
   Expand,
   Minimize,
+  RotateCcw,
 } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -49,6 +50,11 @@ export default function ServicesClient({ categories }: ServicesClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSheet, setActiveSheet] = useState<SheetState | null>(null);
 
+  // Active category is derived from the URL (?category= / ?cat=) so deep links,
+  // bento-card links and pill clicks all share one source of truth.
+  const activeCategory =
+    searchParams.get("category") || searchParams.get("cat");
+
   // Refs for each category section so we can smooth-scroll to them
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
@@ -63,20 +69,6 @@ export default function ServicesClient({ categories }: ServicesClientProps) {
     [pathname, router]
   );
 
-  // Scroll to category section on initial load if URL param present
-  useEffect(() => {
-    const catParam = searchParams.get("category") || searchParams.get("cat");
-    if (!catParam) return;
-    const matchingCategory = categories.find((c) => c.slug === catParam);
-    if (!matchingCategory) return;
-
-    const timer = setTimeout(() => {
-      const el = sectionRefs.current[matchingCategory.id];
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [searchParams, categories]);
-
   // ── Derived data ──────────────────────────────────────────────────────────
 
   const totalServices = useMemo(
@@ -89,38 +81,40 @@ export default function ServicesClient({ categories }: ServicesClientProps) {
     [categories]
   );
 
-  const filteredCategories = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
-    if (!q) return categories;
+  const trimmedQuery = searchQuery.trim();
+  const hasActiveFilters = activeCategory !== null || trimmedQuery !== "";
 
-    return categories
-      .map((cat) => ({
-        ...cat,
-        subcategories: cat.subcategories
-          .map((sub) => ({
-            ...sub,
-            services: sub.services.filter(
-              (svc) =>
-                svc.name.toLowerCase().includes(q) ||
-                sub.title.toLowerCase().includes(q) ||
-                sub.description?.toLowerCase().includes(q) ||
-                cat.name.toLowerCase().includes(q)
-            ),
-          }))
-          .filter((sub) => sub.services.length > 0),
-      }))
-      .filter((cat) => cat.subcategories.length > 0);
-  }, [categories, searchQuery]);
+  const filteredCategories = useMemo(
+    () => filterCategories(categories, activeCategory, searchQuery),
+    [categories, activeCategory, searchQuery]
+  );
 
-  // ── Category nav scroll ───────────────────────────────────────────────────
+  // ── Category selection / reset ─────────────────────────────────────────────
 
-  const scrollToCategory = useCallback((cat: CategoryData) => {
-    updateURL(cat.slug);
-    const el = sectionRefs.current[cat.id];
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, [updateURL]);
+  const selectCategorySlug = useCallback(
+    (slug: string) => {
+      updateURL(slug);
+      const results = document.getElementById("services-results");
+      if (results) results.scrollIntoView({ behavior: "smooth", block: "start" });
+    },
+    [updateURL]
+  );
+
+  const selectCategory = useCallback(
+    (cat: CategoryData) => {
+      selectCategorySlug(cat.slug);
+    },
+    [selectCategorySlug]
+  );
+
+  const selectAllCategories = useCallback(() => {
+    router.push(pathname, { scroll: false });
+  }, [pathname, router]);
+
+  const resetFilters = useCallback(() => {
+    setSearchQuery("");
+    router.push(pathname, { scroll: false });
+  }, [pathname, router]);
 
   // ── Body scroll lock when sheet is open ──────────────────────────────────
 
@@ -164,40 +158,55 @@ export default function ServicesClient({ categories }: ServicesClientProps) {
 
       <main>
 
-        {/* ── HERO ──────────────────────────────────────────────────────────── */}
-        <HeroSection
-          categories={categories}
-          onCategoryClick={scrollToCategory}
-        />
-
         {/* ── CATEGORY SECTIONS ─────────────────────────────────────────────── */}
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-12 sm:pb-16">
-          {/* Search bar — tight to the hero bottom */}
-          <div className="relative max-w-sm mb-5 sm:mb-8">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#B0A9A2]" />
-            <input
-              type="text"
-              placeholder="Search procedures, concerns…"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-9 py-3 rounded-xl border border-[#E8E2D9] bg-white text-xs text-[#1A1817] placeholder:text-[#B0A9A2] focus:outline-none focus:border-[#C88F9A] transition-all font-sans shadow-sm"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#B0A9A2] hover:text-[#1A1817] p-0.5 cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-20 sm:pt-22 md:pt-24 pb-12 sm:pb-16">
+
+          {/* Search + category filter bar */}
+          <FilterBar
+            categories={categories}
+            totalServices={totalServices}
+            searchQuery={searchQuery}
+            onSearchQueryChange={setSearchQuery}
+            activeCategory={activeCategory}
+            onSelectAll={selectAllCategories}
+            onSelectCategory={selectCategorySlug}
+            hasActiveFilters={hasActiveFilters}
+            onReset={resetFilters}
+          />
 
           {/* Categories — spaced from each other */}
-          <div className="space-y-10 sm:space-y-16">
+          <div id="services-results" className="space-y-10 sm:space-y-16 scroll-mt-40">
             {filteredCategories.length === 0 ? (
-              <EmptySearch query={searchQuery} onClear={() => setSearchQuery("")} />
-            ) : (
+              <EmptySearch query={trimmedQuery} onClear={resetFilters} />
+            ) : activeCategory !== null ? (
+              /* Single-category view: header + all matching cards, no View All */
               filteredCategories.map((cat, catIdx) => (
+                <SingleCategoryView
+                  key={cat.id}
+                  category={cat}
+                  index={categories.findIndex((c) => c.id === cat.id) >= 0 ? categories.findIndex((c) => c.id === cat.id) : catIdx}
+                  onCardClick={(sub) =>
+                    setActiveSheet({ subcategory: sub, categoryName: cat.name })
+                  }
+                />
+              ))
+            ) : trimmedQuery !== "" ? (
+              /* Searching under All Services: grouped sections, forced open */
+              filteredCategories.map((cat, catIdx) => (
+                <CategorySection
+                  key={cat.id}
+                  category={cat}
+                  index={catIdx}
+                  sectionRef={(el) => { sectionRefs.current[cat.id] = el; }}
+                  forceExpanded
+                  onCardClick={(sub) =>
+                    setActiveSheet({ subcategory: sub, categoryName: cat.name })
+                  }
+                />
+              ))
+            ) : (
+              /* Default: full grouped sections with View All toggles */
+              categories.map((cat, catIdx) => (
                 <CategorySection
                   key={cat.id}
                   category={cat}
@@ -233,169 +242,165 @@ export default function ServicesClient({ categories }: ServicesClientProps) {
   );
 }
 
-// ─── Hero Section ─────────────────────────────────────────────────────────────
+// ─── Filter Bar (search + category pills + reset) ─────────────────────────────
 
-function HeroSection({
+function FilterBar({
   categories,
-  onCategoryClick,
+  totalServices,
+  searchQuery,
+  onSearchQueryChange,
+  activeCategory,
+  onSelectAll,
+  onSelectCategory,
+  hasActiveFilters,
+  onReset,
 }: {
   categories: CategoryData[];
-  onCategoryClick: (cat: CategoryData) => void;
+  totalServices: number;
+  searchQuery: string;
+  onSearchQueryChange: (q: string) => void;
+  activeCategory: string | null;
+  onSelectAll: () => void;
+  onSelectCategory: (slug: string) => void;
+  hasActiveFilters: boolean;
+  onReset: () => void;
 }) {
-  const scrollToFirstCategory = () => {
-    const firstCat = categories[0];
-    if (!firstCat) return;
-    const el = document.getElementById(`cat-${firstCat.id}`);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
-    <section className="relative bg-white border-b border-[#E8E2D9] overflow-hidden">
-      {/* Subtle background grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(#C88F9A 1px, transparent 1px), linear-gradient(90deg, #C88F9A 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
+    /* Toolbar — sticky, full-bleed edge-to-edge */
+    <div className="sticky top-[64px] md:top-[72px] z-30 -mx-5 sm:-mx-6 lg:-mx-8 px-5 sm:px-6 lg:px-8 pt-4 pb-5 mb-8 bg-[#FAF8F5]/95 backdrop-blur-sm border-b border-[#E8E2D9]">
 
-      {/* Main centered content — takes all available space */}
-      <div className="relative w-full max-w-5xl mx-auto px-5 pt-24 pb-10 sm:pt-28 sm:pb-14 flex flex-col items-center text-center gap-6 sm:gap-8">
-
-        {/* Badge + heading + subtext — grouped as one block */}
-        <div className="flex flex-col items-center">
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-[#FBF4F5] border border-[#EDD5D9] text-[#A6626A] px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-mono tracking-[0.15em] sm:tracking-[0.18em] uppercase mb-5 sm:mb-7"
+      {/* Search bar — full width, max-width capped */}
+      <div className="relative w-full max-w-lg">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#B0A9A2]" />
+        <input
+          type="text"
+          placeholder="Search procedures, concerns…"
+          value={searchQuery}
+          onChange={(e) => onSearchQueryChange(e.target.value)}
+          className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[#E8E2D9] bg-white text-xs text-[#1A1817] placeholder:text-[#B0A9A2] focus:outline-none focus:border-[#C88F9A] transition-all font-sans shadow-sm"
+        />
+        {searchQuery && (
+          <button
+            onClick={() => onSearchQueryChange("")}
+            aria-label="Clear search"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#B0A9A2] hover:text-[#1A1817] p-0.5 cursor-pointer"
           >
-            <Sparkles className="w-3 h-3 text-[#C88F9A]" />
-            <span>Curated Menu · Precious MD Dermatology</span>
-          </motion.div>
-
-          {/* Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal text-[#1A1817] leading-[1.12] tracking-tight"
-          >
-            Tailored Care for Your
-            <br />
-            <em className="not-italic text-[#C88F9A]">Unique Skin Journey</em>
-          </motion.h1>
-
-          {/* Sub-headline */}
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-            className="mt-3 sm:mt-5 text-xs sm:text-sm text-[#706A63] font-light max-w-xs sm:max-w-md leading-relaxed"
-          >
-            Select a specialty below to explore our treatments.
-          </motion.p>
-        </div>
-
-        {/* Category Cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.26 }}
-          className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-3 xl:gap-4 w-full"
-        >
-          {categories.map((cat, i) => {
-            const count = cat.subcategories.reduce(
-              (acc, sub) => acc + sub.services.length,
-              0
-            );
-            return (
-              <CategoryNavButton
-                key={cat.id}
-                index={i}
-                name={cat.name}
-                count={count}
-                onClick={() => onCategoryClick(cat)}
-              />
-            );
-          })}
-        </motion.div>
+            <X className="w-3.5 h-3.5" />
+          </button>
+        )}
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.7 }}
-        className="w-full flex flex-col items-center gap-2 pb-8"
-      >
+      {/* Category pills — horizontally scrollable row */}
+      <div className="flex items-center gap-2 mt-4 overflow-x-auto whitespace-nowrap scrollbar-hide">
         <button
-          onClick={scrollToFirstCategory}
-          aria-label="Scroll to procedures"
-          className="flex flex-col items-center gap-2 cursor-pointer group"
+          onClick={onSelectAll}
+          className={`shrink-0 rounded-full px-4 py-2 text-[11px] font-mono tracking-wide transition-all duration-200 cursor-pointer ${
+            activeCategory === null
+              ? "bg-[#1A1817] text-white"
+              : "bg-white border border-[#E8E2D9] text-[#706A63] hover:border-[#C88F9A]"
+          }`}
         >
-          <span className="text-[10px] tracking-[0.25em] text-[#A0988E] font-medium uppercase">
-            Scroll to Explore
-          </span>
-          <ChevronDown
-            className="w-4 h-4 text-[#C88F9A] animate-bounce group-hover:text-[#A6626A] transition-colors"
-            strokeWidth={2}
-          />
+          All Services
+          <span className="ml-1.5 tabular-nums text-[#C88F9A]">{totalServices}</span>
         </button>
-      </motion.div>
-    </section>
+
+        {categories.map((cat) => {
+          const count = cat.subcategories.reduce(
+            (acc, sub) => acc + sub.services.length,
+            0
+          );
+          const isActive = activeCategory === cat.slug;
+          return (
+            <button
+              key={cat.id}
+              onClick={() => onSelectCategory(cat.slug)}
+              className={`shrink-0 rounded-full px-4 py-2 text-[11px] font-mono tracking-wide transition-all duration-200 cursor-pointer ${
+                isActive
+                  ? "bg-[#1A1817] text-white"
+                  : "bg-white border border-[#E8E2D9] text-[#706A63] hover:border-[#C88F9A]"
+              }`}
+            >
+              {cat.name}
+              <span className="ml-1.5 tabular-nums text-[#C88F9A]">{count}</span>
+            </button>
+          );
+        })}
+
+        {hasActiveFilters && (
+          <button
+            onClick={onReset}
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[11px] font-mono tracking-wide uppercase text-[#A6626A] border border-[#EDD5D9] bg-[#FBF4F5] hover:border-[#C88F9A] transition-all duration-200 cursor-pointer"
+          >
+            <RotateCcw className="w-3 h-3" />
+            Reset
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
-// ─── Category Nav Button ──────────────────────────────────────────────────────
+// ─── Single Category View (filter active, no View All) ────────────────────────
 
-function CategoryNavButton({
+function SingleCategoryView({
+  category,
   index,
-  name,
-  count,
-  onClick,
+  onCardClick,
 }: {
+  category: CategoryData;
   index: number;
-  name: string;
-  count: number;
-  onClick: () => void;
+  onCardClick: (sub: SubcategoryData) => void;
 }) {
-  return (
-    <motion.button
-      onClick={onClick}
-      whileTap={{ scale: 0.97 }}
-      className="group flex flex-col text-left bg-white border border-[#E8E2D9] rounded-xl sm:rounded-2xl p-3.5 md:p-6 xl:p-5 shadow-sm
-                 hover:-translate-y-1 sm:hover:-translate-y-1.5 hover:border-[#C88F9A] hover:shadow-lg hover:shadow-[#C88F9A]/10
-                 transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88F9A]"
-    >
-      {/* Inner body */}
-      <div className="flex flex-col justify-between min-h-[110px] sm:min-h-[130px] md:min-h-[200px] lg:min-h-[150px] w-full">
+  const totalCount = category.subcategories.reduce(
+    (acc, sub) => acc + sub.services.length,
+    0
+  );
 
-        {/* Top row: number + icon badge */}
-        <div className="flex items-start justify-between w-full">
-          <span className="font-mono text-xs sm:text-sm font-bold text-[#C88F9A] tabular-nums">
+  const sortedSubcategories = useMemo(() => {
+    return [...category.subcategories].sort((a, b) => {
+      const aHasImage = !!a.imageUrl;
+      const bHasImage = !!b.imageUrl;
+      if (aHasImage === bHasImage) return 0;
+      return aHasImage ? -1 : 1;
+    });
+  }, [category.subcategories]);
+
+  return (
+    <section>
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="flex items-center justify-between mb-5 sm:mb-6 pb-3 sm:pb-4 border-b border-[#E8E2D9]"
+      >
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-[11px] text-[#C88F9A] tabular-nums shrink-0">
             {zeroPad(index + 1)}
           </span>
-          <span className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#FBF4F5] border border-[#EDD5D9] flex items-center justify-center text-[#C88F9A] group-hover:bg-[#C88F9A] group-hover:border-[#C88F9A] group-hover:text-white transition-all duration-300">
-            <ArrowUpRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
-          </span>
+          <div>
+            <h2 className="font-serif text-lg sm:text-xl lg:text-2xl font-normal text-[#1A1817] leading-tight">
+              {category.name}
+            </h2>
+            <p className="text-[11px] text-[#A69E95] font-mono mt-0.5">
+              {totalCount} {totalCount === 1 ? "procedure" : "procedures"} · {category.subcategories.length} {category.subcategories.length === 1 ? "subcategory" : "subcategories"}
+            </p>
+          </div>
         </div>
+      </motion.div>
 
-        {/* Category name */}
-        <p className="text-xs sm:text-sm md:text-base font-semibold text-[#1A1817] leading-snug group-hover:text-[#C88F9A] transition-colors duration-200 mt-3">
-          {name}
-        </p>
-
-        {/* Procedure count */}
-        <p className="text-[10px] sm:text-xs md:text-sm text-[#706A63] font-light mt-2">
-          {count} {count === 1 ? "Proc." : "Procedures"}
-        </p>
-
+      {/* All cards, no View All toggle */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+        {sortedSubcategories.map((sub, subIdx) => (
+          <SubcategoryCard
+            key={sub.id}
+            subcategory={sub}
+            index={subIdx}
+            onClick={() => onCardClick(sub)}
+          />
+        ))}
       </div>
-    </motion.button>
+    </section>
   );
 }
 
@@ -408,17 +413,19 @@ function CategorySection({
   index,
   sectionRef,
   onCardClick,
+  forceExpanded = false,
 }: {
   category: CategoryData;
   index: number;
   sectionRef: (el: HTMLElement | null) => void;
   onCardClick: (sub: SubcategoryData) => void;
+  forceExpanded?: boolean;
 }) {
   const totalCount = category.subcategories.reduce(
     (acc, sub) => acc + sub.services.length,
     0
   );
-  const hasMore = category.subcategories.length > INITIAL_VISIBLE;
+  const hasMore = !forceExpanded && category.subcategories.length > INITIAL_VISIBLE;
   const [expanded, setExpanded] = useState(false);
 
   // Sort subcategories: those WITH images first, then those WITHOUT
@@ -488,18 +495,20 @@ function CategorySection({
       <motion.div layout transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}>
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
           {/* Always-visible first 4 */}
-          {sortedSubcategories.slice(0, INITIAL_VISIBLE).map((sub, subIdx) => (
-            <SubcategoryCard
-              key={sub.id}
-              subcategory={sub}
-              index={subIdx}
-              onClick={() => onCardClick(sub)}
-            />
-          ))}
+          {sortedSubcategories
+            .slice(0, forceExpanded ? sortedSubcategories.length : INITIAL_VISIBLE)
+            .map((sub, subIdx) => (
+              <SubcategoryCard
+                key={sub.id}
+                subcategory={sub}
+                index={subIdx}
+                onClick={() => onCardClick(sub)}
+              />
+            ))}
 
           {/* Extra cards — animate in/out */}
           <AnimatePresence initial={false}>
-            {expanded && sortedSubcategories.slice(INITIAL_VISIBLE).map((sub, subIdx) => (
+            {!forceExpanded && expanded && sortedSubcategories.slice(INITIAL_VISIBLE).map((sub, subIdx) => (
               <motion.div
                 key={sub.id}
                 initial={{ opacity: 0, scale: 0.97, y: 12 }}
@@ -518,6 +527,14 @@ function CategorySection({
         </div>
       </motion.div>
     </section>
+  );
+}
+
+// ─── Branded image fallback (no blank placeholders) ────────────────────────────
+
+function BrandFallback() {
+  return (
+    <div className="absolute inset-0 bg-gradient-to-br from-[#FBF4F5] via-[#F7EFE9] to-[#FCE8E6]" />
   );
 }
 
@@ -553,17 +570,11 @@ function SubcategoryCard({
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="object-cover"
-                fallbackElement={
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#FBF4F5] via-[#F7EFE9] to-[#FCE8E6] flex items-center justify-center">
-                    <div className="w-16 h-16 rounded-full bg-white/40 backdrop-blur-sm" />
-                  </div>
-                }
+                fallbackElement={<BrandFallback />}
               />
             </motion.div>
           ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-[#FBF4F5] via-[#F7EFE9] to-[#FCE8E6] flex items-center justify-center">
-              <div className="w-16 h-16 rounded-full bg-white/40 backdrop-blur-sm" />
-            </div>
+            <BrandFallback />
           )}
 
           {/* Badge */}
@@ -1035,16 +1046,19 @@ function EmptySearch({ query, onClear }: { query: string; onClear: () => void })
         <Search className="w-5 h-5 text-[#C88F9A] stroke-1" />
       </div>
       <div>
-        <p className="font-serif text-lg text-[#1A1817]">No procedures found</p>
+        <p className="font-serif text-lg text-[#1A1817]">No treatments found matching your search</p>
         <p className="text-xs text-[#A69E95] font-light mt-1 max-w-xs">
-          No treatments matched &ldquo;{query}&rdquo;. Try a different keyword.
+          {query
+            ? <>No results for &ldquo;{query}&rdquo;. Try a different keyword or browse all services.</>
+            : <>No treatments match the selected filters. Try a different keyword or browse all services.</>}
         </p>
       </div>
       <button
         onClick={onClear}
-        className="text-[11px] font-mono tracking-wider uppercase text-[#C88F9A] hover:underline cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-wider uppercase text-[#C88F9A] hover:underline cursor-pointer"
       >
-        Clear Search
+        <RotateCcw className="w-3 h-3" />
+        Reset Filters
       </button>
     </div>
   );

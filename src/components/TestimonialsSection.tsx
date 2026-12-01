@@ -62,26 +62,33 @@ export function TestimonialsSection() {
   const canNext = currentIndex < reviews.length - VISIBLE;
 
   return (
-    <section id="feedback" className="scroll-mt-20 py-12 sm:py-14 md:py-16 px-5 sm:px-6 md:px-8 bg-[#1A1817] border-t border-white/5">
-      <div className="max-w-6xl mx-auto space-y-6 sm:space-y-7 md:space-y-8">
+    <section id="feedback" className="scroll-mt-20 py-12 sm:py-14 md:py-16 px-5 sm:px-6 md:px-8 bg-[#C88F9A] border-t border-[#C88F9A] relative overflow-hidden">
+
+      {/* Subtle radial depth overlay */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/10 blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-black/5 blur-3xl" />
+      </div>
+
+      <div className="relative max-w-6xl mx-auto space-y-6 sm:space-y-7 md:space-y-8">
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 border-b border-white/10 pb-5 sm:pb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 border-b border-white/20 pb-5 sm:pb-6">
           <div className="space-y-2">
-            <span className="text-xs font-semibold tracking-wider text-[#C87D87] uppercase">
+            <span className="text-xs font-semibold tracking-wider text-white/80 uppercase">
               Patient Experiences
             </span>
-            <h2 className="font-serif text-2xl md:text-3xl font-bold text-white">
+            <h2 className="font-serif text-2xl md:text-3xl font-light text-white">
               What Our Patients Say
             </h2>
-            <p className="text-xs text-white/50 max-w-lg">
+            <p className="text-xs text-white/80 max-w-lg">
               Read real stories and feedback from patients treated by Dr. Precious.
             </p>
           </div>
 
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#C87D87] hover:bg-[#b8707a] text-white font-medium text-xs rounded-xl shadow-xs transition-colors self-start md:self-auto cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-white/95 hover:shadow-md text-[#C88F9A] font-medium text-xs rounded-xl shadow-xs transition-all self-start md:self-auto cursor-pointer"
           >
             <MessageSquarePlus className="w-4 h-4" />
             <span>Leave a Review</span>
@@ -92,17 +99,17 @@ export function TestimonialsSection() {
         {loading && (
           <div className="flex gap-6 overflow-hidden">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="shrink-0 w-[calc(33.333%-1rem)] h-48 bg-white/5 border border-white/10 rounded-2xl animate-pulse" />
+              <div key={i} className="shrink-0 w-[calc(33.333%-1rem)] h-48 bg-white/15 border border-white/20 rounded-2xl animate-pulse" />
             ))}
           </div>
         )}
 
         {/* Empty state */}
         {!loading && reviews.length === 0 && (
-          <div className="text-center py-12 bg-white/5 rounded-2xl border border-white/10 p-8 space-y-3">
-            <Quote className="w-8 h-8 text-[#C87D87]/40 mx-auto" />
+          <div className="text-center py-12 bg-white/15 rounded-2xl border border-white/20 p-8 space-y-3">
+            <Quote className="w-8 h-8 text-white/50 mx-auto" />
             <p className="text-sm font-medium text-white">No patient reviews featured yet.</p>
-            <p className="text-xs text-white/40">Be the first to share your experience!</p>
+            <p className="text-xs text-white/70">Be the first to share your experience!</p>
           </div>
         )}
 
@@ -119,7 +126,7 @@ export function TestimonialsSection() {
               {reviews.map((rev) => (
                 <div
                   key={rev.id}
-                  className="shrink-0 snap-start w-[calc(100%-2rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-white/5 border border-white/10 hover:border-[#C87D87]/40 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-4 transition-all"
+                  className="shrink-0 snap-start w-[calc(100%-2rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-white border border-white hover:border-[#E8D0D3] rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-4 transition-all shadow-sm"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -129,24 +136,24 @@ export function TestimonialsSection() {
                             key={i}
                             className={`w-3.5 h-3.5 ${i < rev.rating
                                 ? "fill-amber-400 text-amber-400"
-                                : "text-white/10 fill-white/5"
+                                : "text-[#E8E2D9] fill-[#F7F4EF]"
                               }`}
                           />
                         ))}
                       </div>
                       {rev.treatment_tag && (
-                        <span className="px-2 py-0.5 bg-[#C87D87]/20 text-[#C87D87] rounded-full text-[10px] font-medium border border-[#C87D87]/20 shrink-0">
+                        <span className="px-2 py-0.5 bg-[#F9F0F1] text-[#C87D87] rounded-full text-[10px] font-medium border border-[#E8D0D3] shrink-0">
                           {rev.treatment_tag}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-white/70 leading-relaxed italic">
+                    <p className="text-xs text-[#4A4440] leading-relaxed italic">
                       &ldquo;{rev.comment}&rdquo;
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                    <span className="font-serif font-bold text-xs text-white">{rev.patient_name}</span>
-                    <span className="text-[10px] text-white/30">
+                  <div className="pt-3 border-t border-[#E8E2D9] flex items-center justify-between">
+                    <span className="font-sans font-medium text-xs text-[#1A1817]">{rev.patient_name}</span>
+                    <span className="text-[10px] text-[#B0A9A2]">
                       {new Date(rev.created_at).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
@@ -162,7 +169,7 @@ export function TestimonialsSection() {
             {reviews.length > VISIBLE && (
               <div className="flex items-center justify-between">
                 {/* Counter */}
-                <span className="text-xs font-mono text-white/30 tabular-nums">
+                <span className="text-xs font-mono text-white/70 tabular-nums">
                   {String(currentIndex + 1).padStart(2, "0")} —{" "}
                   {String(Math.min(currentIndex + VISIBLE, reviews.length)).padStart(2, "0")} / {String(reviews.length).padStart(2, "0")}
                 </span>
@@ -175,8 +182,8 @@ export function TestimonialsSection() {
                       type="button"
                       onClick={() => scrollTo(i)}
                       className={`rounded-full transition-all cursor-pointer ${i === currentIndex
-                          ? "w-4 h-1.5 bg-[#C87D87]"
-                          : "w-1.5 h-1.5 bg-white/20 hover:bg-white/40"
+                          ? "w-4 h-1.5 bg-white"
+                          : "w-1.5 h-1.5 bg-white/30 hover:bg-white/60"
                         }`}
                       aria-label={`Go to review ${i + 1}`}
                     />
@@ -189,7 +196,7 @@ export function TestimonialsSection() {
                     type="button"
                     onClick={() => scrollTo(currentIndex - 1)}
                     disabled={!canPrev}
-                    className="w-8 h-8 rounded-full border border-white/15 text-white/50 hover:border-[#C87D87] hover:text-[#C87D87] flex items-center justify-center transition-all cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
+                    className="w-8 h-8 rounded-full border border-white/40 text-white hover:bg-white/15 flex items-center justify-center transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                     aria-label="Previous"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -198,7 +205,7 @@ export function TestimonialsSection() {
                     type="button"
                     onClick={() => scrollTo(currentIndex + 1)}
                     disabled={!canNext}
-                    className="w-8 h-8 rounded-full border border-white/15 text-white/50 hover:border-[#C87D87] hover:text-[#C87D87] flex items-center justify-center transition-all cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
+                    className="w-8 h-8 rounded-full border border-white/40 text-white hover:bg-white/15 flex items-center justify-center transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                     aria-label="Next"
                   >
                     <ChevronRight className="w-4 h-4" />

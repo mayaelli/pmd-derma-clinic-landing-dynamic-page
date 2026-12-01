@@ -296,7 +296,7 @@ export function AboutUsPage() {
       </section>
 
       {/* ── 3. ABOUT / PHILOSOPHY ──────────────────────────────────────────── */}
-      <section className="py-20 lg:py-28 border-b border-[#E8E2D9]">
+      <section className="py-20 lg:py-28 bg-[#F0EBE5] border-b border-[#E8E2D9]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
 

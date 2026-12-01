@@ -84,7 +84,7 @@ export function Header({ onBookClick }: HeaderProps) {
             : "bg-[#C88F9A]"
           }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 lg:px-8">
+        <div className="w-full max-w-[1920px] mx-auto pl-6 sm:pl-8 md:pl-10 lg:pl-14 xl:pl-16 pr-6 sm:pr-8 md:pr-10 lg:pr-14 xl:pr-16">
           <div className="flex items-center justify-between h-16 md:h-[4.5rem]">
 
             {/* Logo */}
@@ -160,7 +160,7 @@ export function Header({ onBookClick }: HeaderProps) {
             transition={{ duration: 0.25, ease: "easeInOut" }}
             className="md:hidden bg-[#C88F9A]/95 backdrop-blur-md border-t border-white/20 overflow-hidden"
           >
-            <div className="max-w-7xl mx-auto px-5 sm:px-6 py-4 space-y-1">
+            <div className="w-full max-w-[1920px] mx-auto pl-6 sm:pl-8 md:pl-10 lg:pl-14 xl:pl-16 pr-6 sm:pr-8 md:pr-10 lg:pr-14 xl:pr-16 py-4 space-y-1">
               {navItems.map((item) => {
                 const isActive = activeNav === item.name;
                 return (

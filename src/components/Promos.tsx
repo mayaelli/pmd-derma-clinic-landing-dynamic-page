@@ -10,9 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowUpRight,
-  Sparkles,
   CheckCircle2,
-  MessageCircle,
 } from "lucide-react";
 import type { PromoCampaign } from "@/lib/getPromos";
 
@@ -126,11 +124,11 @@ export function Promos({ promos = [], onBookClick }: PromosProps) {
             </p>
           </div>
         ) : (
-          /* ── Responsive Layout: Mobile-first, 3-column on desktop ───────────────────────────────── */
+          /* ── Responsive Layout: Mobile-first, 2-column on desktop ───────────────────────────────── */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 lg:max-h-[85vh] lg:min-h-[420px]">
 
-            {/* COLUMN 1: Title, Dynamic Inclusions List, and Action Button - ORDER 2 on mobile, 1 on desktop */}
-            <div className="order-2 lg:order-1 lg:col-span-4 flex flex-col justify-between space-y-5 sm:space-y-6 py-1">
+            {/* COLUMN 1: Title, Dynamic Inclusions List, CTA & Navigation - ORDER 2 on mobile, 1 on desktop */}
+            <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between space-y-5 sm:space-y-6 py-1">
               <div className="space-y-4 sm:space-y-5">
                 {/* Badge - visible on desktop, hidden on mobile (shows on image instead) */}
                 <div className="hidden lg:inline-flex items-center gap-2 bg-white border border-[#E8E2D9] text-[#1A1817] px-3.5 py-1 rounded-full text-xs font-semibold shadow-2xs">
@@ -147,7 +145,7 @@ export function Promos({ promos = [], onBookClick }: PromosProps) {
                     transition={{ duration: 0.3 }}
                     className="space-y-3"
                   >
-                    <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#1A1817] tracking-tight leading-snug">
+                    <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-normal text-[#1A1817] tracking-tight leading-snug">
                       {currentPromo.title}
                     </h2>
 
@@ -199,19 +197,54 @@ export function Promos({ promos = [], onBookClick }: PromosProps) {
                 </AnimatePresence>
               </div>
 
-              <div className="pt-2">
+              <div className="space-y-4 pt-2 relative z-10">
                 <button
-                  onClick={() => onBookClick?.()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('Book button clicked!');
+                    onBookClick?.();
+                  }}
                   className="inline-flex items-center justify-center gap-2 bg-[#C87D87] hover:bg-[#b8707a] text-white text-sm font-semibold px-6 py-3.5 rounded-full shadow-md shadow-[#C87D87]/20 transition-all cursor-pointer active:scale-95 group w-full"
                 >
                   <span>Book This Package</span>
                   <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </button>
+
+                {/* Bottom Navigation & Pagination Controls */}
+                {activePromos.length > 1 && (
+                  <div className="space-y-2">
+                    <p className="text-xs text-[#706A63] font-sans leading-snug">
+                      Explore available offers or toggle through active promos.
+                    </p>
+                    <div className="flex items-center justify-between pt-1 border-t border-[#E8E2D9]">
+                      <span className="text-xs font-mono text-[#8C857B] font-semibold">
+                        0{activeIndex + 1} / 0{activePromos.length}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={handlePrev}
+                          className="w-10 h-10 rounded-full bg-white border border-[#E8E2D9] flex items-center justify-center text-[#1A1817] hover:bg-[#C87D87] hover:text-white hover:border-[#C87D87] transition-all cursor-pointer shadow-2xs active:scale-95"
+                          aria-label="Previous promo"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={handleNext}
+                          className="w-10 h-10 rounded-full bg-white border border-[#E8E2D9] flex items-center justify-center text-[#1A1817] hover:bg-[#C87D87] hover:text-white hover:border-[#C87D87] transition-all cursor-pointer shadow-2xs active:scale-95"
+                          aria-label="Next promo"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
             {/* COLUMN 2: Featured Media Poster Card - ORDER 1 on mobile (top), 2 on desktop */}
-            <div className="order-1 lg:order-2 lg:col-span-5 relative mb-6 lg:mb-0">
+            <div className="order-1 lg:order-2 lg:col-span-7 relative mb-6 lg:mb-0">
               {/* Badge - ONLY on mobile/tablet, positioned ABOVE image */}
               <div className="lg:hidden mb-3 inline-flex items-center gap-2 bg-white border border-[#E8E2D9] text-[#1A1817] px-3.5 py-1 rounded-full text-xs font-semibold shadow-2xs">
                 <Tag className="w-3.5 h-3.5 text-[#C87D87]" />
@@ -232,13 +265,10 @@ export function Promos({ promos = [], onBookClick }: PromosProps) {
                     src={currentPromo.pubmatImage || "/precious-md-promo.jpg"}
                     alt={currentPromo.title}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 500px"
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 700px"
+                    className="object-contain transition-transform duration-700 group-hover:scale-105"
                     priority
                   />
-
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/30 pointer-events-none" />
 
                   {/* Top Badges - only Featured and Validity on mobile */}
                   <div className="relative z-10 flex items-center justify-between">
@@ -254,119 +284,18 @@ export function Promos({ promos = [], onBookClick }: PromosProps) {
                     )}
                   </div>
 
-                  {/* Bottom Text Overlay & Expand Trigger - DESKTOP ONLY */}
-                  <div className="hidden lg:flex absolute bottom-5 left-5 right-5 z-10 items-end justify-between gap-4">
-                    <div className="space-y-1 text-white max-w-[80%]">
-                      <p className="font-serif text-lg sm:text-xl font-medium leading-snug drop-shadow-xs">
-                        {currentPromo.title}
-                      </p>
-                      <p className="font-sans text-xs text-white/80 line-clamp-1">
-                        Board-certified dermatological care & customized treatment plans.
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={() =>
-                        setLightboxImage(currentPromo.pubmatImage || "/precious-md-promo.jpg")
-                      }
-                      className="w-11 h-11 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#1A1817] border border-white/40 backdrop-blur-md flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
-                      aria-label="Expand image"
-                    >
-                      <ArrowUpRight className="w-5 h-5" />
-                    </button>
-                  </div>
-
-                  {/* Expand button ONLY - visible on mobile, positioned at bottom-right */}
+                  {/* Expand button - visible on all breakpoints, positioned at bottom-right */}
                   <button
                     onClick={() =>
                       setLightboxImage(currentPromo.pubmatImage || "/precious-md-promo.jpg")
                     }
-                    className="lg:hidden absolute bottom-5 right-5 z-10 w-11 h-11 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#1A1817] border border-white/40 backdrop-blur-md flex items-center justify-center shadow-lg transition-all active:scale-95 cursor-pointer"
+                    className="absolute bottom-5 right-5 z-10 w-11 h-11 rounded-full bg-black/40 hover:bg-white text-white hover:text-[#1A1817] border border-white/40 backdrop-blur-md flex items-center justify-center shadow-lg transition-all active:scale-95 cursor-pointer"
                     aria-label="Expand image"
                   >
                     <ArrowUpRight className="w-5 h-5" />
                   </button>
                 </motion.div>
               </AnimatePresence>
-            </div>
-
-            {/* COLUMN 3: Unified Warm Palette Card & Navigation - ORDER 3 on mobile (bottom), 3 on desktop */}
-            <div className="order-3 lg:col-span-3 flex flex-col justify-between space-y-3 sm:space-y-4">
-
-              {/* Inclusions & Highlights Card */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentPromo.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="bg-white text-[#1A1817] rounded-3xl p-5 border border-[#E8E2D9] flex flex-col justify-between h-full min-h-[260px] relative overflow-hidden shadow-xs"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between border-b border-[#E8E2D9] pb-2.5">
-                      <span className="font-serif text-sm font-semibold text-[#2C2825]">
-                        Treatment Summary
-                      </span>
-                      <Sparkles className="w-3.5 h-3.5 text-[#C87D87]" />
-                    </div>
-
-                    <p className="text-xs text-[#615B54] leading-relaxed">
-                      All promotional packages include a comprehensive initial skin assessment by our certified dermatologists.
-                    </p>
-
-                    <div className="p-3 rounded-2xl bg-[#FAF8F5] border border-[#E8E2D9] space-y-1">
-                      <span className="text-[10px] font-mono text-[#8C857B] uppercase block">Status</span>
-                      <span className="text-xs font-semibold text-[#A65B66] flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#C87D87] animate-pulse" />
-                        Available for Reservation
-                      </span>
-                    </div>
-                  </div>
-
-                  <a
-                    href="https://m.me/preciousmdclinic"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FCE8E6] text-[#C87D87] text-xs font-semibold py-2.5 px-4 rounded-2xl transition-colors text-center w-full border border-[#E5BCA9]/60 hover:border-[#C87D87]/30"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 text-[#C87D87]" />
-                    <span>Inquire via Messenger</span>
-                  </a>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Bottom Navigation & Pagination Controls */}
-              <div className="space-y-3">
-                <p className="text-xs text-[#706A63] font-sans leading-snug">
-                  Explore available offers or toggle through active promos.
-                </p>
-
-                {activePromos.length > 1 && (
-                  <div className="flex items-center justify-between pt-1 border-t border-[#E8E2D9]">
-                    <span className="text-xs font-mono text-[#8C857B] font-semibold">
-                      0{activeIndex + 1} / 0{activePromos.length}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={handlePrev}
-                        className="w-10 h-10 rounded-full bg-white border border-[#E8E2D9] flex items-center justify-center text-[#1A1817] hover:bg-[#C87D87] hover:text-white hover:border-[#C87D87] transition-all cursor-pointer shadow-2xs active:scale-95"
-                        aria-label="Previous promo"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={handleNext}
-                        className="w-10 h-10 rounded-full bg-white border border-[#E8E2D9] flex items-center justify-center text-[#1A1817] hover:bg-[#C87D87] hover:text-white hover:border-[#C87D87] transition-all cursor-pointer shadow-2xs active:scale-95"
-                        aria-label="Next promo"
-                      >
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-
             </div>
 
           </div>
