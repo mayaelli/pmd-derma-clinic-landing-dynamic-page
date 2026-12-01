@@ -167,7 +167,7 @@ export function Footer() {
             <ul className="space-y-2 text-xs font-light text-[#4A4547]">
               <li className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#E48EAB] shrink-0 mt-0.5" />
-                <span className="leading-snug">JGC Bldg, Corner Lluch St., Iligan</span>
+                <span className="leading-snug">M.A.R.S Plaza, Brgy. Pala-o, Iligan</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#E48EAB] shrink-0" />

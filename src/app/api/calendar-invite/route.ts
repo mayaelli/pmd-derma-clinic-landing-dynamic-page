@@ -47,7 +47,7 @@ function generateICS({
     `DTEND;TZID=Asia/Manila:${fmt(end)}`,
     `SUMMARY:Consultation - ${patientName}`,
     `DESCRIPTION:Patient: ${patientName}\\nPhone: ${phone}\\nEmail: ${email}${notes ? `\\nNotes: ${notes}` : ""}`,
-    "LOCATION:Precious MD Dermatology Center\\, Ground Floor\\, JGC Building\\, Badelles St\\, Iligan City",
+    "LOCATION:Precious MD Dermatology Center\\, 2nd Floor\\, M.A.R.S Plaza\\, Brgy. Pala-o\\, Iligan City\\, Philippines 9200",
     `ORGANIZER;CN=Precious MD:mailto:preciousmdclinic@gmail.com`,
     `ATTENDEE;CN=${patientName};RSVP=FALSE:mailto:${email}`,
     "STATUS:CONFIRMED",

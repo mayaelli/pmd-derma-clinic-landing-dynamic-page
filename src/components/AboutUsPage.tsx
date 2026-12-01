@@ -778,9 +778,10 @@ export function AboutUsPage() {
                     <div>
                       <p className="text-[9px] font-bold tracking-[0.25em] text-white/40 uppercase mb-1">Address</p>
                       <p className="text-sm text-white/80 font-light leading-relaxed">
-                        Ground Floor, JGC Building<br />
-                        Badelles Street, Poblacion<br />
-                        Iligan City, Philippines 9200
+                        2nd Floor, M.A.R.S Plaza<br />
+                        (In-front of FK Mart)<br />
+                        Brgy. Pala-o, Iligan City<br />
+                        Philippines 9200
                       </p>
                     </div>
                   </div>
@@ -805,8 +806,8 @@ export function AboutUsPage() {
                     <div>
                       <p className="text-[9px] font-bold tracking-[0.25em] text-white/40 uppercase mb-1">Contact</p>
                       <p className="text-sm text-white/80 font-light leading-relaxed">
-                        +1 (555) 019-2834<br />
-                        concierge@preciousmd.com
+                        0953 160 3724<br />
+                        preciousmdclinic@gmail.com
                       </p>
                     </div>
                   </div>

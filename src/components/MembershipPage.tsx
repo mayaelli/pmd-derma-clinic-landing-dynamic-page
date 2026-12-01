@@ -225,7 +225,7 @@ export function MembershipPage() {
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F7F4EF] border border-[#E8E2D9] rounded-full text-xs text-[#706A63] font-medium"
           >
             <MapPin className="w-3.5 h-3.5 text-[#C87D87] shrink-0" />
-            Membership claimed in-person · Ground Floor, JGC Building, Iligan City
+            Membership claimed in-person · 2nd Floor, M.A.R.S Plaza, Brgy. Pala-o, Iligan City
           </motion.div>
         </div>
       </section>

@@ -34,7 +34,7 @@ export const clinicConfig = {
   credentials: "Board-Certified Dermatologist • PDS Accredited",
   phone: "0953 160 3724",
   email: "preciousmdclinic@gmail.com",
-  address: "Ground Floor, JGC Building, Badelles Street, Poblacion, Iligan City, 9200",
+  address: "2nd Floor, M.A.R.S Plaza (In-front of FK Mart), Brgy. Pala-o, Iligan City, Philippines, 9200",
   bookingUrl: "https://calendar.google.com/calendar/u/0/appointments/schedules/YOUR_GOOGLE_CALENDAR_LINK",
   socials: {
     facebook: "https://facebook.com/PreciousMDDermatology",
