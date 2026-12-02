@@ -213,7 +213,7 @@ export function AboutUsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
-        <Header />
+        <Header onBookClick={() => setBookingOpen(true)} />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center space-y-3">
             <div className="w-5 h-5 border border-[#C87D87] border-t-transparent rounded-full animate-spin mx-auto" />
@@ -325,7 +325,7 @@ export function AboutUsPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#1A1817] font-sans antialiased selection:bg-[#FCE8E6] overflow-x-hidden">
-      <Header />
+      <Header onBookClick={() => setBookingOpen(true)} />
 
       {/* ── 1. HERO (#FAF8F5) ──────────────────────────────────────────────── */}
       <section className="relative flex items-center overflow-hidden border-b border-[#E8E2D9] bg-[#FAF8F5] pt-22 pb-9 sm:pt-28 sm:pb-12 lg:pt-28 lg:pb-14">
