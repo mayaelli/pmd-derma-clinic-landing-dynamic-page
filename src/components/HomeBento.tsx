@@ -25,7 +25,6 @@ export default function HomeBento({ bentoCards, onSelectService }: HomeBentoProp
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E3DCD3] pb-4 gap-2">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-[#A6626A] text-[10px] font-mono tracking-widest uppercase">
-              <Sparkles className="w-3 h-3 text-[#C87D87]" />
               <span>Curated Selections</span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#1A1817] tracking-tight">
