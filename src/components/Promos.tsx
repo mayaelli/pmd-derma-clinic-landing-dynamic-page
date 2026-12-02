@@ -131,9 +131,8 @@ export function Promos({ promos = [], onBookClick }: PromosProps) {
             <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between space-y-5 sm:space-y-6 py-1">
               <div className="space-y-4 sm:space-y-5">
                 {/* Badge - visible on desktop, hidden on mobile (shows on image instead) */}
-                <div className="hidden lg:inline-flex items-center gap-2 bg-white border border-[#E8E2D9] text-[#1A1817] px-3.5 py-1 rounded-full text-xs font-semibold shadow-2xs">
-                  <Tag className="w-3.5 h-3.5 text-[#C87D87]" />
-                  <span>Exclusive Clinical Package</span>
+                <div className="inline-flex items-center gap-1.5 text-[#A6626A] text-[10px] font-mono tracking-widest uppercase">
+                  <span>Exclusive Clinical Packages</span>
                 </div>
 
                 <AnimatePresence mode="wait">
