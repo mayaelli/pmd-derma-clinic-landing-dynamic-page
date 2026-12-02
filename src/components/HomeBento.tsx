@@ -41,10 +41,10 @@ export default function HomeBento({ bentoCards, onSelectService }: HomeBentoProp
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 md:gap-5">
           {/* --- TOP SECTION --- */}
           {/* Slot 1: Top Left */}
-          <BentoTile data={slots[1]} className="md:col-span-3 h-64 sm:h-64 md:h-72 lg:h-80" />
+          <BentoTile data={slots[1]} className="md:col-span-3 h-36 sm:h-64 md:h-[340px]" />
 
           {/* Slot 2: Top Middle */}
-          <BentoTile data={slots[2]} className="md:col-span-3 h-64 sm:h-64 md:h-72 lg:h-80" />
+          <BentoTile data={slots[2]} className="md:col-span-3 h-36 sm:h-64 md:h-[340px]" />
 
           {/* Right Column Stack (Wide Horizontals) */}
           <div className="md:col-span-6 grid grid-cols-1 gap-3 sm:gap-4 md:gap-5">
@@ -56,13 +56,13 @@ export default function HomeBento({ bentoCards, onSelectService }: HomeBentoProp
 
           {/* --- BOTTOM SECTION --- */}
           {/* Slot 5: Bottom Left */}
-          <BentoTile data={slots[5]} className="md:col-span-4 h-52 sm:h-52 md:h-56" />
+          <BentoTile data={slots[5]} className="md:col-span-4 h-36 sm:h-52 md:h-56" />
 
           {/* Slot 6: Bottom Middle */}
-          <BentoTile data={slots[6]} className="md:col-span-4 h-52 sm:h-52 md:h-56" />
+          <BentoTile data={slots[6]} className="md:col-span-4 h-36 sm:h-52 md:h-56" />
 
           {/* Slot 7: Bottom Right CTA (View All) */}
-          <ViewAllTile className="md:col-span-4 h-52 sm:h-52 md:h-56" />
+          <ViewAllTile className="md:col-span-4 h-36 sm:h-52 md:h-56" />
         </div>
       </div>
     </section>
@@ -109,15 +109,7 @@ function BentoTile({
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
       {/* Card Content */}
-      <div className="absolute inset-0 p-4 sm:p-5 flex flex-col justify-between z-10 text-white">
-        <div>
-          {data.category && (
-            <span className="inline-block text-[9px] font-mono uppercase tracking-widest text-white/90 bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
-              {data.category}
-            </span>
-          )}
-        </div>
-
+      <div className="absolute inset-0 p-4 sm:p-5 flex flex-col justify-end z-10 text-white">
         <div className="flex items-end justify-between gap-3">
           <h3 className="font-serif text-base sm:text-lg font-normal leading-snug drop-shadow-xs line-clamp-2">
             {data.title}
@@ -137,26 +129,29 @@ function ViewAllTile({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/services"
-      className={`group rounded-2xl border border-[#E3DCD3] bg-white p-5 sm:p-6 flex flex-col justify-between hover:border-[#C87D87]/60 hover:shadow-md transition-all duration-300 shadow-xs text-[#1A1817] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl bg-[#C88F9A] hover:bg-[#BC6F79] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 shadow-xs text-white ${className}`}
     >
-      <div>
-        <div className="w-9 h-9 rounded-xl bg-[#F7EFE9] border border-[#E8D7CD] flex items-center justify-center text-[#A6626A] mb-3">
-          <Grid className="w-4 h-4" />
-        </div>
-        <span className="text-[10px] font-mono uppercase tracking-widest text-[#A6626A] block">
-          Full Catalog
+      {/* Subtle ambient highlight so it has depth like the photo cards */}
+      <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-white/10 blur-2xl" />
+
+      <div className="relative z-10 flex items-center justify-between">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-white/85">
+          <Grid className="w-3.5 h-3.5" />
+          <span>Full Catalog</span>
         </span>
-        <h3 className="font-serif text-xl font-normal text-[#1A1817] mt-1">
-          View All Treatments
-        </h3>
-        <p className="text-xs text-[#706A63] font-light mt-1">
-          Explore our full menu of clinical & cosmetic procedures.
-        </p>
       </div>
 
-      <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#C87D87] font-medium pt-2">
-        <span>Browse Catalog</span>
-        <div className="w-8 h-8 rounded-full bg-[#F7EFE9] group-hover:bg-[#C87D87] text-[#A6626A] group-hover:text-white flex items-center justify-center transition-colors duration-300">
+      <div className="relative z-10 flex items-end justify-between gap-4 pt-6">
+        <div className="space-y-1">
+          <h3 className="font-serif text-lg sm:text-2xl font-normal text-white leading-tight">
+            View All Treatments
+          </h3>
+          <p className="text-xs text-white/80 font-light">
+            Explore our complete clinical &amp; aesthetic menu
+          </p>
+        </div>
+
+        <div className="w-9 h-9 shrink-0 rounded-full bg-white text-[#1A1817] group-hover:scale-105 flex items-center justify-center transition-transform duration-300 shadow-xs">
           <ArrowUpRight className="w-4 h-4" />
         </div>
       </div>
