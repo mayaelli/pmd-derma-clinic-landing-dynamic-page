@@ -184,17 +184,7 @@ export function MembershipPage() {
         <div className="absolute -bottom-12 -left-12 w-64 h-64 rounded-full bg-[#F7F4EF]/80 blur-2xl pointer-events-none" />
 
         <div className="relative max-w-4xl mx-auto px-6 lg:px-12 text-center space-y-6">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 bg-white border border-[#E8E2D9] rounded-full shadow-xs"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#C87D87]" />
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#706A63]">
-              Precious MD Loyalty Program
-            </span>
-          </motion.div>
+          
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -473,14 +463,7 @@ export function MembershipPage() {
       {/* ── BOTTOM CTA ──────────────────────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-[#C88F9A]">
         <div className="max-w-3xl mx-auto px-6 lg:px-12 text-center space-y-6">
-          <FadeUp>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/20 border border-white/20 rounded-full">
-              <Sparkles className="w-3.5 h-3.5 text-white/70" />
-              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-white/80">
-                Ready to Join?
-              </span>
-            </div>
-          </FadeUp>
+         
           <FadeUp delay={0.1}>
             <h2 className="font-serif text-3xl sm:text-4xl font-light text-white leading-snug">
               Your skin deserves
