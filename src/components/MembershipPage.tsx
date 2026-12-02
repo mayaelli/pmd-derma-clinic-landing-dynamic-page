@@ -343,7 +343,7 @@ export function MembershipPage() {
           <FadeUp delay={0.4} className="mt-12 text-center">
             <button
               onClick={() => setBookingOpen(true)}
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#1A1817] hover:bg-[#C87D87] text-white text-xs font-semibold rounded-full transition-all duration-300 shadow-md hover:shadow-[#C87D87]/30 cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#C88F9A] hover:bg-[#C87D87] text-white text-xs font-semibold rounded-full transition-all duration-300 shadow-md hover:shadow-[#C87D87]/30 cursor-pointer"
             >
               Book a Visit to Enroll
               <ChevronRight className="w-3.5 h-3.5" />
