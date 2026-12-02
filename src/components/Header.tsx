@@ -27,6 +27,7 @@ export function Header({ onBookClick }: HeaderProps) {
     { name: "Membership", href: "/membership", hash: null },
     { name: "Reviews", href: "/#feedback", hash: "#feedback" },
     { name: "Doctors", href: "/about", hash: null },
+    { name: "Schedule", href: "/schedule", hash: null },
   ];
 
   // Smart Hide-on-Scroll
@@ -52,6 +53,7 @@ export function Header({ onBookClick }: HeaderProps) {
     if (pathname === "/about") setActiveNav("Doctors");
     else if (pathname === "/services") setActiveNav("Services");
     else if (pathname === "/membership") setActiveNav("Membership");
+    else if (pathname === "/schedule") setActiveNav("Schedule");
     else if (pathname === "/" && !window.location.hash) setActiveNav("Home");
   }, [pathname]);
 
